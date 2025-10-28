@@ -2,11 +2,11 @@ NAME        = cub3d
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror -g
 
-# MLX_DIR     = ./minilibx-linux
-# MLX_LIB     = $(MLX_DIR)/libmlx.a
-# MLX_FLAGS   = -L$(MLX_DIR) -lmlx -L/usr/lib -lXext -lX11 -lm -lbsd
+MLX_DIR     = ./minilibx-linux
+MLX_LIB     = $(MLX_DIR)/libmlx.a
+MLX_FLAGS   = -L$(MLX_DIR) -lmlx -L/usr/lib -lXext -lX11 -lm -lbsd
 
-MLX_FLAGS = -L./usr/local/lib -lmlx -framework OpenGL -framework AppKit
+# MLX_FLAGS = -L./usr/local/lib -lmlx -framework OpenGL -framework AppKit
 
 LIBFT_DIR   = ./libft
 LIBFT_LIB   = $(LIBFT_DIR)/libft.a
@@ -18,8 +18,12 @@ INCLUDES    = -I./includes -I$(MLX_DIR) -I$(LIBFT_DIR) \
 
 SRC_DIR     = srcs
 SRC_FILES   = main.c key_hooks.c render.c draw.c move.c rotate.c \
-	      init_ray.c raycast_utils.c parser.c time_utils.c \
-	      set_player_start.c
+	      init_ray.c raycast_utils.c time_utils.c \
+	      parser_texture.c parser_fc.c parser_fc_utils.c parser_entry.c \
+	      set_player_start.c parser_utils.c map_utils.c draw_stripe.c \
+	      map_reader.c map_bounds.c map_validate.c cleanup.c \
+	      stripe_math.c map_reader_utils.c map_checker.c \
+	      create_trgb.c
 
 SRC         = $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 OBJ         = $(SRC:.c=.o)

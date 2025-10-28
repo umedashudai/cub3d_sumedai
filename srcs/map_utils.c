@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parser.c                                           :+:      :+:    :+:   */
+/*   map_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 13:29:31 by mawako            #+#    #+#             */
-/*   Updated: 2025/09/09 17:56:30 by shuu             ###   ########.fr       */
+/*   Created: 2025/09/14 14:42:25 by shuu              #+#    #+#             */
+/*   Updated: 2025/09/29 12:18:39 by mawako           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	is_map_line(const char *s)
+int	is_map_line(const char *s)
 {
 	int	i;
 	int	has_tile;
@@ -34,7 +34,7 @@ static int	is_map_line(const char *s)
 	return (has_tile);
 }
 
-static void	parse_map_line(t_vars *v, char *line, int row)
+void	parse_map_line(t_vars *v, char *line, int row)
 {
 	int		x;
 	char	c;
@@ -58,61 +58,4 @@ static void	parse_map_line(t_vars *v, char *line, int row)
 	}
 	while (x < MAPWIDTH)
 		v->world_map[row][x++] = 1;
-}
-
-static int	skip_to_map(int fd, char **line)
-{
-	*line = get_next_line(fd);
-	while (*line && !is_map_line(*line))
-	{
-		free(*line);
-		*line = get_next_line(fd);
-	}
-	if (!*line)
-		return (-1);
-	return (0);
-}
-
-static int	read_map_rows(t_vars *v, int fd, char **line)
-{
-	int	row;
-
-	row = 0;
-	while (*line && row < MAPHEIGHT && is_map_line(*line))
-	{
-		parse_map_line(v, *line, row);
-		free(*line);
-		*line = get_next_line(fd);
-		row++;
-	}
-	return (row);
-}
-
-// void load_txture()
-// {
-	
-// }
-
-int	load_map(t_vars *v, const char *path)
-{
-	int		fd;
-	char	*line;
-	int		rows;
-
-	fd = open(path, O_RDONLY);
-	if (fd < 0)
-		return (perror("open"), -1);
-	// load_texture();
-	if (skip_to_map(fd, &line) < 0)
-		return (close(fd), ft_printf("Error: no map\n"), -1);
-	rows = read_map_rows(v, fd, &line);
-	while (line)
-	{
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	if (rows == 0)
-		return (ft_printf("Error: empty map\n"), -1);
-	return (0);
 }
